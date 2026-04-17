@@ -1,0 +1,64 @@
+# config/models.yaml — canonical model registry (Phase 1, MVP April 2026).
+#
+# SPEC §3.1 + ADR-001 (council model & personalities): every role uses the
+# same Grok base model at temperature 0; council diversity comes from
+# persona system prompts, not from model diversity. Bumping a model is a
+# one-line edit here — no source changes allowed.
+#
+# ADR-001-notes §B2: LiteLLM's pricing map has no entry for the alias
+# `xai/grok-4.20-reasoning`. We register an explicit `pricing_overrides`
+# block with the observed values from the nearest named variant
+# (`xai/grok-4.20-beta-0309-reasoning`) so `completion_cost()` and the
+# harness cost meter agree.
+
+pricing_overrides:
+  "xai/grok-4.20-reasoning":
+    input_per_mtok: 2.00
+    output_per_mtok: 6.00
+    cache_read_per_mtok: 0.20
+
+# Seven roles, single base model, temperature=0. `prompt_version` defaults
+# to `v1` across the board; council personas will bump independently when
+# their verbatim prompts land in Phase 5.
+roles:
+  order_analyzer:
+    litellm_model_id: "litellm/xai/grok-4.20-reasoning"
+    temperature: 0.0
+    max_output_tokens: 4096
+    prompt_version: "v1"
+
+  ubo_researcher:
+    litellm_model_id: "litellm/xai/grok-4.20-reasoning"
+    temperature: 0.0
+    max_output_tokens: 4096
+    prompt_version: "v1"
+
+  dipres_xref:
+    litellm_model_id: "litellm/xai/grok-4.20-reasoning"
+    temperature: 0.0
+    max_output_tokens: 4096
+    prompt_version: "v1"
+
+  council_contrarian:
+    litellm_model_id: "litellm/xai/grok-4.20-reasoning"
+    temperature: 0.0
+    max_output_tokens: 4096
+    prompt_version: "v1"
+
+  council_multiperspective:
+    litellm_model_id: "litellm/xai/grok-4.20-reasoning"
+    temperature: 0.0
+    max_output_tokens: 4096
+    prompt_version: "v1"
+
+  council_strategic:
+    litellm_model_id: "litellm/xai/grok-4.20-reasoning"
+    temperature: 0.0
+    max_output_tokens: 4096
+    prompt_version: "v1"
+
+  summarizer:
+    litellm_model_id: "litellm/xai/grok-4.20-reasoning"
+    temperature: 0.0
+    max_output_tokens: 4096
+    prompt_version: "v1"

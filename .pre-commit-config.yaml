@@ -1,0 +1,30 @@
+# .pre-commit-config.yaml — audit-agents Phase 0.
+#
+# Hooks mirror `just verify` so local commits and CI disagree only when someone
+# skips pre-commit deliberately. mypy and pytest run via a local hook so they
+# pick up the project's `uv`-managed dev tooling rather than a hook-managed
+# duplicate environment.
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: mypy-strict
+        name: mypy --strict src/
+        entry: uv run mypy --strict src/
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: pytest
+        name: pytest -q
+        entry: uv run pytest -q
+        language: system
+        types: [python]
+        pass_filenames: false

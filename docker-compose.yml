@@ -1,0 +1,113 @@
+# docker-compose.yml — local Postgres trio + audit-agents app service.
+#
+# Per SPEC §3.2, three isolated Postgres instances simulate
+# the upstream authoritative DBs our connectors will later read (read-only
+# role-separation is enforced by the application migrations and tests).
+#
+#   chilecompra   -> 127.0.0.1:5435
+#   ministries    -> 127.0.0.1:5439
+#   dipres        -> 127.0.0.1:5440
+#   audit-agents  -> Prometheus loopback @ 127.0.0.1:9100
+#
+# All ports bind to loopback only; no service is exposed to the LAN.
+
+services:
+  chilecompra:
+    image: postgres:16-alpine
+    container_name: audit-agents-chilecompra
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: chilecompra
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - chilecompra_data:/var/lib/postgresql/data
+      # Init script runs ONCE on first boot of an empty data volume;
+      # creates `audit_agents_app` alongside `chilecompra` so the
+      # audit-agents container can connect without a manual DDL step.
+      - ./scripts/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d chilecompra"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  ministries:
+    image: postgres:16-alpine
+    container_name: audit-agents-ministries
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ministries
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - ministries_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ministries"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  dipres:
+    image: postgres:16-alpine
+    container_name: audit-agents-dipres
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: dipres
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - dipres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dipres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  # Application container. Entrypoint is `audit-agents` (see Dockerfile);
+  # `just smoke` / `just migrate` / `just seed` invoke one-shot commands
+  # via `docker compose run --rm audit-agents <cmd> <args>`.
+  audit-agents:
+    build: .
+    container_name: audit-agents-app
+    depends_on:
+      chilecompra: { condition: service_healthy }
+      ministries:  { condition: service_healthy }
+      dipres:      { condition: service_healthy }
+    env_file: [.env]
+    environment:
+      # Service-name DSNs for the compose network. Override the
+      # loopback DSNs that `.env` ships with — the container cannot
+      # reach 127.0.0.1:5435 of the host, only the compose-internal
+      # `chilecompra` / `ministries` / `dipres` hostnames on :5432.
+      CHILECOMPRA_DSN: postgresql://postgres:postgres@chilecompra:5432/chilecompra
+      MINISTRIES_DSN:  postgresql://postgres:postgres@ministries:5432/ministries
+      DIPRES_DSN:      postgresql://postgres:postgres@dipres:5432/dipres
+      AUDIT_AGENTS_APP_DSN:    postgresql://postgres:postgres@chilecompra:5432/audit_agents_app
+      AUDIT_AGENTS_READER_DSN: postgresql://postgres:postgres@chilecompra:5432/audit_agents_app
+      # Smoke-mode defaults: mock the DeQuienes UBO API (no real key
+      # required) and cap spend aggressively so a runaway run cannot
+      # exceed ~$3. Production deployments override these.
+      DEQUIENES_API_KEY: ""
+      DEQUIENES_MOCK: "1"
+      DAILY_CAP_USD: "3.00"
+      PER_PROVIDER_CAP_USD: "1.00"
+      AUDIT_AGENTS_TRACING: "0"
+    ports:
+      - "127.0.0.1:9100:9100"
+    restart: unless-stopped
+    command: ["--help"]
+
+volumes:
+  chilecompra_data:
+  ministries_data:
+  dipres_data:

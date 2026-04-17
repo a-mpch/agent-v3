@@ -1,0 +1,23 @@
+# Build hygiene — keep the image small and deterministic.
+# Exclude dev artefacts while preserving the bits the Dockerfile
+# explicitly COPIes (tests/fixtures/schema/ is re-included below).
+
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.git/
+.github/
+docs/
+tests/
+!tests/fixtures/
+!tests/fixtures/schema/
+!tests/fixtures/schema/*.sql
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+.env.*
+!.env.example

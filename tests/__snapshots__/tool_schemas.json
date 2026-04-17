@@ -1,0 +1,343 @@
+{
+  "chilecompra_anomaly_candidates": {
+    "additionalProperties": false,
+    "properties": {
+      "supplier_rut": {
+        "title": "Supplier Rut",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "supplier_rut",
+      "year"
+    ],
+    "title": "chilecompra_anomaly_candidates_args",
+    "type": "object"
+  },
+  "chilecompra_get_provider_orders": {
+    "additionalProperties": false,
+    "properties": {
+      "limit": {
+        "default": 30,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "supplier_rut": {
+        "title": "Supplier Rut",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "supplier_rut",
+      "year",
+      "limit"
+    ],
+    "title": "chilecompra_get_provider_orders_args",
+    "type": "object"
+  },
+  "chilecompra_get_provider_tenders": {
+    "additionalProperties": false,
+    "properties": {
+      "supplier_rut": {
+        "title": "Supplier Rut",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "supplier_rut",
+      "year"
+    ],
+    "title": "chilecompra_get_provider_tenders_args",
+    "type": "object"
+  },
+  "chilecompra_list_top_providers": {
+    "additionalProperties": false,
+    "properties": {
+      "limit": {
+        "default": 100,
+        "description": "Max rows returned.",
+        "title": "Limit",
+        "type": "integer"
+      },
+      "offset": {
+        "default": 0,
+        "description": "Offset for pagination.",
+        "title": "Offset",
+        "type": "integer"
+      },
+      "year": {
+        "description": "Fiscal year (e.g., 2025).",
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "year",
+      "limit",
+      "offset"
+    ],
+    "title": "chilecompra_list_top_providers_args",
+    "type": "object"
+  },
+  "dipres_get_transfer_mismatches": {
+    "additionalProperties": false,
+    "properties": {
+      "supplier_rut": {
+        "title": "Supplier Rut",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "supplier_rut",
+      "year"
+    ],
+    "title": "dipres_get_transfer_mismatches_args",
+    "type": "object"
+  },
+  "dipres_get_transfers_by_counterpart": {
+    "additionalProperties": false,
+    "properties": {
+      "rut": {
+        "title": "Rut",
+        "type": "string"
+      },
+      "year": {
+        "title": "Year",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "rut",
+      "year"
+    ],
+    "title": "dipres_get_transfers_by_counterpart_args",
+    "type": "object"
+  },
+  "dq_assets": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "default": "properties",
+        "enum": [
+          "properties",
+          "vehicles",
+          "locations"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "rut": {
+        "title": "Rut",
+        "type": "string"
+      }
+    },
+    "required": [
+      "rut",
+      "kind"
+    ],
+    "title": "dq_assets_args",
+    "type": "object"
+  },
+  "dq_diario_search": {
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "default": "todos",
+        "enum": [
+          "constituciones",
+          "nombramientos",
+          "todos"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "query": {
+        "title": "Query",
+        "type": "string"
+      }
+    },
+    "required": [
+      "query",
+      "kind"
+    ],
+    "title": "dq_diario_search_args",
+    "type": "object"
+  },
+  "dq_entity": {
+    "additionalProperties": false,
+    "properties": {
+      "rut": {
+        "title": "Rut",
+        "type": "string"
+      }
+    },
+    "required": [
+      "rut"
+    ],
+    "title": "dq_entity_args",
+    "type": "object"
+  },
+  "dq_legal_events": {
+    "additionalProperties": false,
+    "properties": {
+      "page": {
+        "default": 1,
+        "title": "Page",
+        "type": "integer"
+      },
+      "rut": {
+        "title": "Rut",
+        "type": "string"
+      }
+    },
+    "required": [
+      "rut",
+      "page"
+    ],
+    "title": "dq_legal_events_args",
+    "type": "object"
+  },
+  "dq_paths": {
+    "additionalProperties": false,
+    "properties": {
+      "list_a": {
+        "items": {
+          "type": "string"
+        },
+        "title": "List A",
+        "type": "array"
+      },
+      "list_b": {
+        "items": {
+          "type": "string"
+        },
+        "title": "List B",
+        "type": "array"
+      },
+      "max_hops": {
+        "default": 3,
+        "title": "Max Hops",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "list_a",
+      "list_b",
+      "max_hops"
+    ],
+    "title": "dq_paths_args",
+    "type": "object"
+  },
+  "dq_relationships": {
+    "additionalProperties": false,
+    "properties": {
+      "direction": {
+        "default": "BOTH",
+        "description": "Edge direction filter.",
+        "enum": [
+          "IN",
+          "OUT",
+          "BOTH"
+        ],
+        "title": "Direction",
+        "type": "string"
+      },
+      "distance": {
+        "default": 2,
+        "description": "Graph traversal depth (1-3).",
+        "title": "Distance",
+        "type": "integer"
+      },
+      "rut": {
+        "description": "Target entity RUT.",
+        "title": "Rut",
+        "type": "string"
+      }
+    },
+    "required": [
+      "rut",
+      "distance",
+      "direction"
+    ],
+    "title": "dq_relationships_args",
+    "type": "object"
+  },
+  "family_network_check_conflict": {
+    "additionalProperties": false,
+    "properties": {
+      "provider_rut": {
+        "title": "Provider Rut",
+        "type": "string"
+      }
+    },
+    "required": [
+      "provider_rut"
+    ],
+    "title": "family_network_check_conflict_args",
+    "type": "object"
+  },
+  "resolve_supplier_rut": {
+    "additionalProperties": false,
+    "properties": {
+      "rut_hint": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Optional hint RUT; if valid and matches a DeQuienes entity\nwhose name is close enough to `supplier_name`, short-circuits to\n`hint_verified` with confidence 1.0.",
+        "title": "Rut Hint"
+      },
+      "supplier_name": {
+        "description": "Fuzzy name \u2014 may include legal suffix, mixed case,\nwhitespace noise.",
+        "title": "Supplier Name",
+        "type": "string"
+      }
+    },
+    "required": [
+      "supplier_name",
+      "rut_hint"
+    ],
+    "title": "resolve_supplier_rut_args",
+    "type": "object"
+  },
+  "ubo_paths_lookup": {
+    "additionalProperties": false,
+    "properties": {
+      "max_hops": {
+        "default": 3,
+        "title": "Max Hops",
+        "type": "integer"
+      },
+      "supplier_rut": {
+        "title": "Supplier Rut",
+        "type": "string"
+      }
+    },
+    "required": [
+      "supplier_rut",
+      "max_hops"
+    ],
+    "title": "ubo_paths_lookup_args",
+    "type": "object"
+  }
+}

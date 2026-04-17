@@ -1,0 +1,1 @@
+"""Observability — structlog + Prometheus loopback."""
